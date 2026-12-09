@@ -18,6 +18,14 @@ jobs:
     name: Pull
     runs-on: ubuntu-latest
     steps:
+  # ========== 在这里插入方案A 的清理 ==========
+    - name: Free disk space
+      run: |
+        df -h
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+        docker system prune -af --volumes
+        docker builder prune -af
+    # ==========================================
     - name: Before freeing up disk space
       run: |
         echo "Before freeing up disk space"
